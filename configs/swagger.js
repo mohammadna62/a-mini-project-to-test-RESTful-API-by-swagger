@@ -6,13 +6,18 @@ const configSwagger = (app) => {
     swaggerDefinition: {
       openapi: "3.0.1",
       info: {
-        title: "Social project apis - Test By Mohammad Naghavi  ❤️ ",
+        title: "Social project apis - Sabzlearn  ❤️ ",
         description:
           "Social Media project apis with nodejs + express.js + MongoDB",
         version: "1.0.0",
       },
+      servers: [
+        {
+          url: "http://localhost:3000",
+        },
+      ],
     },
-    apis: [],
+    apis: ["./server.js"],
   });
 
   const swagger = swaggerUi.setup(swaggerDocument, {});

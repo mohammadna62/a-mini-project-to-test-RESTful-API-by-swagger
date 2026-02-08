@@ -5,16 +5,24 @@ const app = express();
 configSwagger(app);
 app.use(express.json());
 
-app.post("/courses", (req, res) => {
+/**
+ * @swagger
+ * /users:
+ *  get:
+ *    summary: Get all users
+ *    description: This api used for get project users list
+ *    responses:
+ *      200:
+ *        description: Get users successfully :))
+ *      401:
+ *        description: user not auth !!
+ */
+app.get("/users", (req, res) => {
   return res.json({
-    message: "Course created successfully :))",
-    data: {
-      name: req.body.name,
-      page: {
-        title: req.body.page.title,
-        description: req.body.page.description,
-      },
-    },
+    data: [
+      { id: 1, name: "Mohammad" },
+      { id: 2, name: "Babak" },
+    ],
   });
 });
 
